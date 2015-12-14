@@ -1,4 +1,4 @@
-[Home](otto)
+[Home](wiki)
 
 [Setup](Setup)  
 [Submodules](Submodules)  
