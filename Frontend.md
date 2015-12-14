@@ -28,3 +28,29 @@ Component dispatchers are more customized and are actually responsible for looki
 In order to actually change the UI, event listeners must be created that listen for events. Let's take the isolated example of changing the thermostat mode. When the user changes the thermostat mode, a request with the updated mode data will be sent to the dashboard dispatcher. The dashboard dispatcher will then call all of the individual component dispatchers that are present. This would fire the dispatcher on the thermostat mode component. We're back where we started, but that's OK. From there, the thermostat mode dispatcher would notice that the requested mode is different than the current mode, then fire off the `thermostat_mode_change` event. Finally, the `thermostat_mode_change` event listener on the thermostat mode component would fire. This function would then update the currently displayed mode either by adding a class, moving an element, or just re-rendering it if no special effect is wanted.
 
 That all sounds somewhat complicated, slow, and circular, but it's actually quite fast and powerful (although still somewhat complicated). The main benefit to this is that each component can be built in complete isolation and nothing else needs to know about it. It really shines when you want a mode change to change 3 other components as well. In order to do this normally, you would need to pass references to each of the other components to the mode change component and then have the mode change call functions on each of those components manually. This very rapidly spirals out of control once you start wanting multiple things that could possible control the mode. By doing this with the dispatcher, each of those 3 components can simply *listen* for the `thermostat_mode_change` event and then update themselves.
+
+
+```
+                                                                                                            event
+                                                                                                              |
+                                    +--------------------------+                          +-------------------v------+
+                                    | dashboard                |                          | thermostat               |
+                                    |                          |                          |                          |
+     +------------+   polling (1)   |    +------------+        |   call dispatchers (2)   |    +------------+        |
+     | web server <----------------------> dispatcher +-----------------------------+----------> dispatcher +------------> dispatch event (3)
+     +-------^----+                 |    +------^-----+        |                    |     |    +------------+        |
+             |                      |           |              |                    |     |                          |
++------------v----+                 +--------------------------+                    |     +--------------------------+
+| database server |                             |                                   |
++-----------------+                  user-initiated change (1)                      |                       event
+                                                                                    |                         |
+                                                                                    |     +-------------------v------+
+                                                                                    |     | lights                   |
+                                                                                    |     |                          |
+                                                                                    |     |    +------------+        |
+                                                                                    +----------> dispatcher +------------> dispatch event (3)
+                                                                                          |    +------------+        |
+                                                                                          |                          |
+                                                                                          +--------------------------+
+
+```
