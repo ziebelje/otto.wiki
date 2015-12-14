@@ -1,4 +1,4 @@
-The Yinaf frontend is, at it's core, nothing more than a simple layer-component framework.
+The Yinaf frontend is, at it's core, nothing more than a simple layer-component framework. It offers a few other useful classes that make working with the UI and data very rapid and painless.
 
 Here are the basic parts:
 
