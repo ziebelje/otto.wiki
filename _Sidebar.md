@@ -1,3 +1,3 @@
-* [Setup](Setup)
-* [Submodules](Submodules)
-* [Frontend](Frontend)
+[Setup](Setup)  
+[Submodules](Submodules)  
+[Frontend](Frontend)
