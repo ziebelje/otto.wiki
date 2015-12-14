@@ -1,4 +1,4 @@
-[Home](https://github.com/ziebelje/otto/wiki)
+[Home](.)
 
 [Setup](Setup)  
 [Submodules](Submodules)  
