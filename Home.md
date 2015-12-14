@@ -2,3 +2,4 @@ Otto is a custom home automation framework. It's primary purpose is to provide a
 
 * [Setup](Setup)
 * [Submodules](Submodules)
+* [Frontend](Frontend)
